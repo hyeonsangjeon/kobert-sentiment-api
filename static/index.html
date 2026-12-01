@@ -17,7 +17,7 @@
   </script>
   <style>
     @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
-    .spinner { border: 3px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; width: 20px; height: 20px; animation: spin .6s linear infinite; display: inline-block; vertical-align: middle; }
+    .spinner { border: 3px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; width: 18px; height: 18px; animation: spin .6s linear infinite; display: inline-block; vertical-align: middle; margin-right: 8px; }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
@@ -26,55 +26,154 @@
   <div class="max-w-2xl mx-auto px-4 py-12 flex flex-col min-h-screen">
 
     <!-- Header -->
-    <header class="text-center mb-10">
+    <header class="text-center mb-8">
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
         🇰🇷 KoBERT Sentiment Analysis
       </h1>
       <p class="mt-2 text-gray-500 dark:text-gray-400 text-sm">한국어 문장의 감정을 분석합니다 (긍정 / 부정)</p>
+
+      <!-- Runtime Badge -->
+      <div class="mt-3 flex justify-center">
+        <span
+          id="runtime-badge"
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 shadow-sm"
+        >
+          <span id="runtime-dot" class="w-2 h-2 rounded-full bg-gray-400"></span>
+          <span id="runtime-badge-text">런타임 확인 중...</span>
+        </span>
+      </div>
     </header>
 
-    <!-- Input -->
+    <!-- Mode Tabs -->
+    <div
+      role="tablist"
+      aria-label="분석 모드 선택"
+      class="grid grid-cols-2 p-1 mb-6 rounded-xl bg-gray-200/70 dark:bg-gray-800 border border-gray-200 dark:border-gray-700"
+    >
+      <button
+        id="tab-single"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-single"
+        class="py-2 text-sm font-semibold rounded-lg transition bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm"
+      >
+        단건 분석
+      </button>
+      <button
+        id="tab-batch"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-batch"
+        class="py-2 text-sm font-semibold rounded-lg transition text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200"
+      >
+        배치 분석 (Batch)
+      </button>
+    </div>
+
+    <!-- Main -->
     <main class="flex-1">
-      <form id="form" class="space-y-4">
-        <textarea
-          id="input"
-          name="input_data"
-          rows="4"
-          class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none placeholder-gray-400 dark:placeholder-gray-500"
-          placeholder="한국어 문장을 입력하세요..."
-        ></textarea>
+      <!-- Single Analysis Panel -->
+      <section id="panel-single" role="tabpanel" aria-labelledby="tab-single">
+        <form id="form" class="space-y-4">
+          <textarea
+            id="input"
+            name="input_data"
+            rows="4"
+            class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none placeholder-gray-400 dark:placeholder-gray-500"
+            placeholder="한국어 문장을 입력하세요..."
+          ></textarea>
 
-        <!-- Example buttons -->
-        <div class="flex flex-wrap gap-2">
-          <button type="button" class="example-btn px-3 py-1.5 text-xs rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">오늘 날씨가 정말 좋아서 기분이 좋습니다</button>
-          <button type="button" class="example-btn px-3 py-1.5 text-xs rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">서비스가 너무 느려서 화가 납니다</button>
-          <button type="button" class="example-btn px-3 py-1.5 text-xs rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">이 영화 진짜 재미있다</button>
-          <button type="button" class="example-btn px-3 py-1.5 text-xs rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">배송이 너무 늦어서 실망입니다</button>
-        </div>
-
-        <button
-          id="submit-btn"
-          type="submit"
-          class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base transition disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          분석하기
-        </button>
-      </form>
-
-      <!-- Result -->
-      <div id="result" class="mt-8 hidden">
-        <div id="result-card" class="rounded-2xl p-6 shadow-lg transition-colors">
-          <div class="flex items-center justify-between mb-4">
-            <span id="sentiment-label" class="text-2xl font-bold"></span>
-            <span id="confidence-text" class="text-lg font-mono"></span>
+          <!-- Example buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="example-btn px-3 py-1.5 text-xs rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">오늘 날씨가 정말 좋아서 기분이 좋습니다</button>
+            <button type="button" class="example-btn px-3 py-1.5 text-xs rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">서비스가 너무 느려서 화가 납니다</button>
+            <button type="button" class="example-btn px-3 py-1.5 text-xs rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">이 영화 진짜 재미있다</button>
+            <button type="button" class="example-btn px-3 py-1.5 text-xs rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition">배송이 너무 늦어서 실망입니다</button>
           </div>
-          <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-4 overflow-hidden">
-            <div id="confidence-bar" class="h-full rounded-full transition-all duration-700 ease-out" style="width:0%"></div>
+
+          <button
+            id="submit-btn"
+            type="submit"
+            class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base transition disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            분석하기
+          </button>
+        </form>
+
+        <div id="single-error" class="mt-4 hidden rounded-xl p-4 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 text-sm text-red-700 dark:text-red-300"></div>
+
+        <!-- Single Result -->
+        <div id="result" class="mt-8 hidden">
+          <div id="result-card" class="rounded-2xl p-6 shadow-lg transition-colors">
+            <div class="flex items-center justify-between mb-4">
+              <span id="sentiment-label" class="text-2xl font-bold"></span>
+              <span id="confidence-text" class="text-lg font-mono"></span>
+            </div>
+            <div class="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-4 overflow-hidden">
+              <div id="confidence-bar" class="h-full rounded-full transition-all duration-700 ease-out" style="width:0%"></div>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-gray-500 dark:text-gray-400">
+              <span id="raw-score"></span>
+              <span id="latency-ms"></span>
+              <span id="backend-name"></span>
+            </div>
+            <p id="input-echo" class="mt-3 text-sm text-gray-600 dark:text-gray-300 italic break-words"></p>
           </div>
-          <p id="raw-score" class="mt-3 text-xs text-gray-500 dark:text-gray-400"></p>
-          <p id="input-echo" class="mt-2 text-sm text-gray-600 dark:text-gray-300 italic break-words"></p>
         </div>
-      </div>
+      </section>
+
+      <!-- Batch Analysis Panel -->
+      <section id="panel-batch" role="tabpanel" aria-labelledby="tab-batch" class="hidden">
+        <form id="batch-form" class="space-y-4">
+          <textarea
+            id="batch-input"
+            rows="6"
+            class="w-full rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y placeholder-gray-400 dark:placeholder-gray-500"
+            placeholder="한 줄에 한 문장씩 입력하세요...&#10;오늘 날씨가 정말 좋아서 기분이 좋습니다&#10;배송이 너무 늦어서 실망입니다"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="batch-count" class="text-gray-500 dark:text-gray-400 font-mono">0 / 64 문장</span>
+            <div class="flex items-center gap-2">
+              <button
+                id="batch-example-btn"
+                type="button"
+                class="px-3 py-1.5 rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+              >
+                예시 문장 채우기
+              </button>
+              <button
+                id="batch-clear-btn"
+                type="button"
+                class="px-3 py-1.5 rounded-full border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+              >
+                지우기
+              </button>
+            </div>
+          </div>
+
+          <button
+            id="batch-submit-btn"
+            type="submit"
+            class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base transition disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            배치 분석하기
+          </button>
+        </form>
+
+        <div id="batch-error" class="mt-4 hidden rounded-xl p-4 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700 text-sm text-red-700 dark:text-red-300"></div>
+
+        <!-- Batch Result -->
+        <div id="batch-result" class="mt-8 hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white/80 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 text-xs font-mono text-gray-600 dark:text-gray-300">
+            <span id="batch-summary-count" class="font-semibold text-gray-800 dark:text-gray-100"></span>
+            <span id="batch-summary-meta"></span>
+          </div>
+          <div id="batch-list" class="space-y-3"></div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
@@ -86,18 +185,129 @@
   </div>
 
   <script>
+    const EXAMPLES = [
+      '오늘 날씨가 정말 좋아서 기분이 좋습니다',
+      '서비스가 너무 느려서 화가 납니다',
+      '이 영화 진짜 재미있다',
+      '배송이 너무 늦어서 실망입니다',
+    ];
+
+    let maxBatchSize = 64;
+
+    // Runtime badge elements
+    const runtimeBadge = document.getElementById('runtime-badge');
+    const runtimeDot = document.getElementById('runtime-dot');
+    const runtimeBadgeText = document.getElementById('runtime-badge-text');
+
+    // Tab elements
+    const tabSingle = document.getElementById('tab-single');
+    const tabBatch = document.getElementById('tab-batch');
+    const panelSingle = document.getElementById('panel-single');
+    const panelBatch = document.getElementById('panel-batch');
+
+    // Single mode elements
     const form = document.getElementById('form');
     const input = document.getElementById('input');
     const submitBtn = document.getElementById('submit-btn');
+    const singleError = document.getElementById('single-error');
     const resultDiv = document.getElementById('result');
     const resultCard = document.getElementById('result-card');
     const sentimentLabel = document.getElementById('sentiment-label');
     const confidenceText = document.getElementById('confidence-text');
     const confidenceBar = document.getElementById('confidence-bar');
     const rawScore = document.getElementById('raw-score');
+    const latencyMs = document.getElementById('latency-ms');
+    const backendName = document.getElementById('backend-name');
     const inputEcho = document.getElementById('input-echo');
 
-    // Example buttons
+    // Batch mode elements
+    const batchForm = document.getElementById('batch-form');
+    const batchInput = document.getElementById('batch-input');
+    const batchCount = document.getElementById('batch-count');
+    const batchExampleBtn = document.getElementById('batch-example-btn');
+    const batchClearBtn = document.getElementById('batch-clear-btn');
+    const batchSubmitBtn = document.getElementById('batch-submit-btn');
+    const batchError = document.getElementById('batch-error');
+    const batchResult = document.getElementById('batch-result');
+    const batchSummaryCount = document.getElementById('batch-summary-count');
+    const batchSummaryMeta = document.getElementById('batch-summary-meta');
+    const batchList = document.getElementById('batch-list');
+
+    function formatBackendLabel(backend) {
+      if (!backend) return 'unknown';
+      const mapping = {
+        'onnx-int8': 'ONNX INT8 · local',
+        'onnx-fp32': 'ONNX FP32 · local',
+        'pytorch-fp32': 'PyTorch FP32 · local',
+      };
+      return mapping[backend] || (backend.toUpperCase() + ' · local');
+    }
+
+    function setButtonLoading(btn, isLoading, idleLabel) {
+      btn.disabled = isLoading;
+      if (isLoading) {
+        const spinner = document.createElement('span');
+        spinner.className = 'spinner';
+        btn.replaceChildren(spinner, document.createTextNode('분석 중...'));
+      } else {
+        btn.textContent = idleLabel;
+      }
+    }
+
+    function extractErrorMessage(payload, status) {
+      if (!payload) return 'HTTP ' + status;
+      if (typeof payload.detail === 'string') return payload.detail;
+      if (Array.isArray(payload.detail) && payload.detail.length > 0) {
+        return payload.detail.map(item => item.msg || JSON.stringify(item)).join('; ');
+      }
+      if (typeof payload.error === 'string') return payload.error;
+      return 'HTTP ' + status;
+    }
+
+    async function loadHealth() {
+      try {
+        const res = await fetch('/health');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (typeof data.max_batch_size === 'number' && data.max_batch_size > 0) {
+          maxBatchSize = data.max_batch_size;
+          updateBatchCount();
+        }
+
+        if (data.model_loaded && data.status === 'ok') {
+          runtimeDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          runtimeBadgeText.textContent = formatBackendLabel(data.backend);
+          runtimeBadge.title = 'max_batch_size=' + data.max_batch_size + ', max_seq_len=' + data.max_seq_len;
+        } else {
+          runtimeDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          runtimeBadgeText.textContent = '모델 준비 중 (degraded)';
+        }
+      } catch (_err) {
+        runtimeDot.className = 'w-2 h-2 rounded-full bg-gray-400';
+        runtimeBadgeText.textContent = '상태 확인 불가';
+      }
+    }
+
+    // Tab switching
+    function setActiveTab(mode) {
+      const isSingle = mode === 'single';
+      tabSingle.setAttribute('aria-selected', String(isSingle));
+      tabBatch.setAttribute('aria-selected', String(!isSingle));
+
+      const activeCls = 'py-2 text-sm font-semibold rounded-lg transition bg-white dark:bg-gray-700 text-gray-900 dark:text-white shadow-sm';
+      const idleCls = 'py-2 text-sm font-semibold rounded-lg transition text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200';
+      tabSingle.className = isSingle ? activeCls : idleCls;
+      tabBatch.className = isSingle ? idleCls : activeCls;
+
+      panelSingle.classList.toggle('hidden', !isSingle);
+      panelBatch.classList.toggle('hidden', isSingle);
+    }
+
+    tabSingle.addEventListener('click', () => setActiveTab('single'));
+    tabBatch.addEventListener('click', () => setActiveTab('batch'));
+
+    // Single example buttons
     document.querySelectorAll('.example-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         input.value = btn.textContent;
@@ -105,14 +315,14 @@
       });
     });
 
+    // Single prediction submit
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const text = input.value.trim();
       if (!text) return;
 
-      // Loading state
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="spinner"></span> 분석 중...';
+      setButtonLoading(submitBtn, true, '분석하기');
+      singleError.classList.add('hidden');
       resultDiv.classList.add('hidden');
 
       try {
@@ -120,13 +330,19 @@
         fd.append('input_data', text);
 
         const res = await fetch('/predict', { method: 'POST', body: fd });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (_parseErr) {
+          data = null;
+        }
+        if (!res.ok) {
+          throw new Error(extractErrorMessage(data, res.status));
+        }
 
         const positive = data.sentiment === '긍정';
-        const conf = data.confidence;
+        const conf = Number(data.confidence);
 
-        // Colors
         resultCard.className = positive
           ? 'rounded-2xl p-6 shadow-lg bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700'
           : 'rounded-2xl p-6 shadow-lg bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-700';
@@ -143,20 +359,166 @@
           ? 'h-full rounded-full transition-all duration-700 ease-out bg-emerald-500'
           : 'h-full rounded-full transition-all duration-700 ease-out bg-red-500';
         requestAnimationFrame(() => {
-          confidenceBar.style.width = conf + '%';
+          confidenceBar.style.width = Math.max(0, Math.min(100, conf)) + '%';
         });
 
         rawScore.textContent = 'raw score: ' + data.raw_score;
-        inputEcho.textContent = '\"' + data.text + '\"';
+        latencyMs.textContent = 'latency: ' + Number(data.latency_ms).toFixed(2) + ' ms';
+        backendName.textContent = 'backend: ' + data.backend;
+        inputEcho.textContent = '"' + data.text + '"';
 
         resultDiv.classList.remove('hidden');
       } catch (err) {
-        alert('요청 실패: ' + err.message);
+        singleError.textContent = '요청 실패: ' + err.message;
+        singleError.classList.remove('hidden');
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = '분석하기';
+        setButtonLoading(submitBtn, false, '분석하기');
       }
     });
+
+    // Batch helpers
+    function parseBatchLines() {
+      return batchInput.value
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(line => line.length > 0);
+    }
+
+    function updateBatchCount() {
+      const count = parseBatchLines().length;
+      batchCount.textContent = count + ' / ' + maxBatchSize + ' 문장';
+      batchCount.className = count > maxBatchSize
+        ? 'text-red-600 dark:text-red-400 font-mono font-semibold'
+        : 'text-gray-500 dark:text-gray-400 font-mono';
+    }
+
+    batchInput.addEventListener('input', updateBatchCount);
+
+    batchExampleBtn.addEventListener('click', () => {
+      batchInput.value = EXAMPLES.join('\n');
+      updateBatchCount();
+      batchInput.focus();
+    });
+
+    batchClearBtn.addEventListener('click', () => {
+      batchInput.value = '';
+      updateBatchCount();
+      batchError.classList.add('hidden');
+      batchResult.classList.add('hidden');
+      batchInput.focus();
+    });
+
+    function createBatchItemCard(item, index) {
+      const positive = item.sentiment === '긍정';
+      const conf = Number(item.confidence);
+
+      const card = document.createElement('div');
+      card.className = positive
+        ? 'rounded-xl p-4 bg-emerald-50/80 dark:bg-emerald-900/25 border border-emerald-200 dark:border-emerald-800'
+        : 'rounded-xl p-4 bg-red-50/80 dark:bg-red-900/25 border border-red-200 dark:border-red-800';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'flex items-start justify-between gap-3';
+
+      const leftWrap = document.createElement('div');
+      leftWrap.className = 'flex items-center gap-2 min-w-0';
+
+      const indexBadge = document.createElement('span');
+      indexBadge.className = 'text-xs font-mono text-gray-400 dark:text-gray-500 shrink-0';
+      indexBadge.textContent = '#' + (index + 1);
+
+      const pill = document.createElement('span');
+      pill.className = positive
+        ? 'px-2 py-0.5 rounded-full text-xs font-semibold shrink-0 bg-emerald-100 dark:bg-emerald-800/70 text-emerald-700 dark:text-emerald-200'
+        : 'px-2 py-0.5 rounded-full text-xs font-semibold shrink-0 bg-red-100 dark:bg-red-800/70 text-red-700 dark:text-red-200';
+      pill.textContent = positive ? '😊 긍정' : '😞 부정';
+
+      const textSpan = document.createElement('p');
+      textSpan.className = 'text-sm text-gray-800 dark:text-gray-200 break-words';
+      textSpan.textContent = item.text;
+
+      leftWrap.append(indexBadge, pill, textSpan);
+
+      const metricsWrap = document.createElement('div');
+      metricsWrap.className = 'text-right shrink-0 font-mono';
+
+      const confSpan = document.createElement('div');
+      confSpan.className = 'text-sm font-semibold text-gray-900 dark:text-gray-100';
+      confSpan.textContent = conf.toFixed(2) + '%';
+
+      const rawSpan = document.createElement('div');
+      rawSpan.className = 'text-[11px] text-gray-500 dark:text-gray-400';
+      rawSpan.textContent = 'raw ' + item.raw_score;
+
+      metricsWrap.append(confSpan, rawSpan);
+      topRow.append(leftWrap, metricsWrap);
+
+      const barTrack = document.createElement('div');
+      barTrack.className = 'mt-3 w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden';
+
+      const barFill = document.createElement('div');
+      barFill.className = positive
+        ? 'h-full rounded-full bg-emerald-500'
+        : 'h-full rounded-full bg-red-500';
+      barFill.style.width = Math.max(0, Math.min(100, conf)) + '%';
+
+      barTrack.append(barFill);
+      card.append(topRow, barTrack);
+      return card;
+    }
+
+    // Batch prediction submit
+    batchForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const texts = parseBatchLines();
+      if (texts.length === 0) {
+        batchError.textContent = '분석할 문장을 한 줄 이상 입력하세요.';
+        batchError.classList.remove('hidden');
+        return;
+      }
+
+      setButtonLoading(batchSubmitBtn, true, '배치 분석하기');
+      batchError.classList.add('hidden');
+      batchResult.classList.add('hidden');
+
+      try {
+        const res = await fetch('/predict/batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ texts }),
+        });
+
+        let data = null;
+        try {
+          data = await res.json();
+        } catch (_parseErr) {
+          data = null;
+        }
+        if (!res.ok) {
+          throw new Error(extractErrorMessage(data, res.status));
+        }
+
+        batchSummaryCount.textContent = '총 ' + data.count + '건 완료';
+        batchSummaryMeta.textContent =
+          '총 ' + Number(data.total_latency_ms).toFixed(2) + ' ms · ' +
+          '평균 ' + Number(data.avg_latency_ms).toFixed(2) + ' ms · ' +
+          data.backend;
+
+        const fragment = document.createDocumentFragment();
+        data.results.forEach((item, idx) => {
+          fragment.appendChild(createBatchItemCard(item, idx));
+        });
+        batchList.replaceChildren(fragment);
+        batchResult.classList.remove('hidden');
+      } catch (err) {
+        batchError.textContent = '요청 실패: ' + err.message;
+        batchError.classList.remove('hidden');
+      } finally {
+        setButtonLoading(batchSubmitBtn, false, '배치 분석하기');
+      }
+    });
+
+    loadHealth();
   </script>
 </body>
 </html>

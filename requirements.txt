@@ -1,9 +1,8 @@
-fastapi>=0.115.0
-uvicorn[standard]>=0.30.0
-python-multipart
-transformers>=4.36.0
-huggingface_hub
-sentencepiece
-numpy
-tensorflow>=2.15.0,<2.19.0
-tf-keras
+fastapi>=0.115.0,<1.0
+uvicorn[standard]>=0.30.0,<1.0
+python-multipart>=0.0.9
+pydantic>=2.7.0,<3.0
+onnxruntime>=1.19.0
+numpy>=1.26.0,<3.0
+sentencepiece>=0.2.0
+huggingface-hub>=0.24.0
