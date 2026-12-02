@@ -1,0 +1,49 @@
+[project]
+name = "kobert-sentiment-api"
+version = "3.0.0"
+description = "Local Korean sentiment & tone classifier powered by KoBERT ONNX INT8, FastAPI, and stdio MCP"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "fastapi>=0.115.0,<1.0",
+    "uvicorn[standard]>=0.30.0,<1.0",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.7.0,<3.0",
+    "onnxruntime>=1.19.0",
+    "numpy>=1.26.0,<3.0",
+    "sentencepiece>=0.2.0",
+    "huggingface-hub>=0.24.0",
+]
+
+[project.optional-dependencies]
+torch = [
+    "torch>=2.3.0",
+    "transformers>=4.40.0,<5.0",
+    "h5py>=3.10.0",
+    "onnx>=1.16.0",
+    "onnxscript>=0.1.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0",
+    "ruff>=0.8.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "slow: tests that require downloading or running real model weights",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]

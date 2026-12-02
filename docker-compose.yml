@@ -1,0 +1,35 @@
+services:
+  kobert-sentiment:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PREBAKE_MODEL: "${PREBAKE_MODEL:-1}"
+    # To run the prebuilt multi-arch GHCR image instead of building locally,
+    # comment out `build:` above and uncomment the line below:
+    # image: ghcr.io/hyeonsangjeon/fsi-gameday-general-immersion-day:latest
+    ports:
+      - "${PORT:-5000}:5000"
+    environment:
+      INFERENCE_BACKEND: "${INFERENCE_BACKEND:-onnx-int8}"
+      MODEL_DIR: "${MODEL_DIR:-/app/models}"
+      MAX_BATCH_SIZE: "${MAX_BATCH_SIZE:-64}"
+      MAX_SEQ_LEN: "${MAX_SEQ_LEN:-32}"
+      MAX_TEXT_LENGTH: "${MAX_TEXT_LENGTH:-1000}"
+      ORT_INTRA_OP_THREADS: "${ORT_INTRA_OP_THREADS:-0}"
+    # When building with PREBAKE_MODEL=0, mount local exported models here:
+    # volumes:
+    #   - ./models:/app/models:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    restart: unless-stopped

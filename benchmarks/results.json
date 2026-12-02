@@ -1,0 +1,895 @@
+{
+  "schema_version": "1.0",
+  "environment": {
+    "timestamp_utc": "2026-12-01T15:37:50.903589+00:00",
+    "os_system": "Darwin",
+    "architecture": "arm64",
+    "cpu_brand": "Apple M6",
+    "logical_cpu_count": 12,
+    "python_version": "3.11.17",
+    "onnxruntime_version": "1.32.0",
+    "torch_version": "2.15.0",
+    "numpy_version": "2.4.6",
+    "seq_len": 32,
+    "mask_mode": "legacy",
+    "warmup_runs": 20,
+    "measured_runs": 80,
+    "batch_sizes": [
+      1,
+      8,
+      16,
+      32
+    ],
+    "backends": [
+      "pytorch-fp32",
+      "onnx-fp32",
+      "onnx-int8"
+    ],
+    "threads": {
+      "requested_threads": null,
+      "ort_intra_op_num_threads": 0,
+      "ort_inter_op_num_threads": 0,
+      "ort_execution_providers": [
+        "CPUExecutionProvider"
+      ],
+      "ort_intra_op_note": "0 = ONNX Runtime automatic thread-pool default",
+      "torch_num_threads": 2,
+      "torch_num_interop_threads": 12
+    },
+    "command": "uv run python benchmarks/bench_latency.py --warmup 20 --runs 80 --output-json benchmarks/results.json --markdown"
+  },
+  "model_artifacts": {
+    "artifacts": {
+      "pytorch_h5": {
+        "filename": "fsi_comment_sentiment_model.h5",
+        "path": "hf://HyeonSang/kobert-sentiment/fsi_comment_sentiment_model.h5",
+        "size_bytes": 369026216,
+        "size_mib": 351.93
+      },
+      "onnx_fp32": {
+        "filename": "kobert_sentiment_fp32.onnx",
+        "path": "models/kobert_sentiment_fp32.onnx",
+        "size_bytes": 368961062,
+        "size_mib": 351.87
+      },
+      "onnx_int8": {
+        "filename": "kobert_sentiment_int8.onnx",
+        "path": "models/kobert_sentiment_int8.onnx",
+        "size_bytes": 112483556,
+        "size_mib": 107.27
+      }
+    },
+    "comparisons": {
+      "int8_vs_fp32_size_reduction_pct": 69.51,
+      "int8_vs_fp32_compression_ratio": 3.28,
+      "int8_vs_h5_size_reduction_pct": 69.52,
+      "int8_vs_h5_compression_ratio": 3.28
+    }
+  },
+  "evaluation_corpus": {
+    "num_samples": 16,
+    "positive_count": 8,
+    "negative_count": 8,
+    "samples": [
+      {
+        "id": 1,
+        "expected_label": "positive",
+        "category": "ui_example",
+        "text": "오늘 날씨가 정말 좋아서 기분이 좋습니다"
+      },
+      {
+        "id": 2,
+        "expected_label": "negative",
+        "category": "ui_example",
+        "text": "서비스가 너무 느려서 화가 납니다"
+      },
+      {
+        "id": 3,
+        "expected_label": "positive",
+        "category": "ui_example",
+        "text": "이 영화 진짜 재미있다"
+      },
+      {
+        "id": 4,
+        "expected_label": "negative",
+        "category": "ui_example",
+        "text": "배송이 너무 늦어서 실망입니다"
+      },
+      {
+        "id": 5,
+        "expected_label": "positive",
+        "category": "customer_service",
+        "text": "친절하고 빠른 응대에 정말 만족합니다"
+      },
+      {
+        "id": 6,
+        "expected_label": "negative",
+        "category": "customer_service",
+        "text": "최악의 경험이었고 다시는 이용하고 싶지 않아요"
+      },
+      {
+        "id": 7,
+        "expected_label": "positive",
+        "category": "app_review",
+        "text": "앱이 깔끔하고 편리해서 매일 잘 쓰고 있습니다"
+      },
+      {
+        "id": 8,
+        "expected_label": "negative",
+        "category": "app_review",
+        "text": "오류가 자꾸 발생하고 고객센터 연결도 안 됩니다"
+      },
+      {
+        "id": 9,
+        "expected_label": "positive",
+        "category": "fsi_finance",
+        "text": "비대면 계좌 개설이 빠르고 간편해서 아주 좋았습니다"
+      },
+      {
+        "id": 10,
+        "expected_label": "negative",
+        "category": "fsi_finance",
+        "text": "이체 오류가 반복되고 상담 연결도 너무 오래 걸립니다"
+      },
+      {
+        "id": 11,
+        "expected_label": "positive",
+        "category": "fsi_finance",
+        "text": "카드 혜택 안내가 명확하고 앱 사용성이 훌륭합니다"
+      },
+      {
+        "id": 12,
+        "expected_label": "negative",
+        "category": "fsi_finance",
+        "text": "수수료 안내가 불친절해서 이용하기 불편합니다"
+      },
+      {
+        "id": 13,
+        "expected_label": "positive",
+        "category": "product_delivery",
+        "text": "포장이 꼼꼼하고 제품 품질도 기대 이상으로 좋습니다"
+      },
+      {
+        "id": 14,
+        "expected_label": "negative",
+        "category": "product_delivery",
+        "text": "상품이 파손되어 왔는데 교환 처리가 너무 늦습니다"
+      },
+      {
+        "id": 15,
+        "expected_label": "positive",
+        "category": "product_delivery",
+        "text": "가격 대비 성능이 뛰어나서 주변에도 추천하고 싶습니다"
+      },
+      {
+        "id": 16,
+        "expected_label": "negative",
+        "category": "product_delivery",
+        "text": "설명과 다른 불량품이 도착해서 정말 실망스럽습니다"
+      }
+    ]
+  },
+  "accuracy_and_parity": {
+    "reference_backend": "pytorch-fp32",
+    "num_samples": 16,
+    "backends": {
+      "pytorch-fp32": {
+        "correct": 16,
+        "total": 16,
+        "accuracy_pct": 100.0,
+        "label_agreement_pct": 100.0,
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "scores": [
+          0.977582,
+          0.008716,
+          0.98644,
+          0.006185,
+          0.990697,
+          0.004787,
+          0.994561,
+          0.00551,
+          0.99312,
+          0.005105,
+          0.990435,
+          0.006322,
+          0.993723,
+          0.004817,
+          0.993363,
+          0.004471
+        ],
+        "predicted_labels": [
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative"
+        ]
+      },
+      "onnx-fp32": {
+        "correct": 16,
+        "total": 16,
+        "accuracy_pct": 100.0,
+        "label_agreement_pct": 100.0,
+        "max_abs_diff": 7e-08,
+        "mean_abs_diff": 3e-08,
+        "scores": [
+          0.977582,
+          0.008716,
+          0.986441,
+          0.006185,
+          0.990697,
+          0.004787,
+          0.994561,
+          0.00551,
+          0.99312,
+          0.005105,
+          0.990435,
+          0.006322,
+          0.993723,
+          0.004817,
+          0.993363,
+          0.004471
+        ],
+        "predicted_labels": [
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative"
+        ]
+      },
+      "onnx-int8": {
+        "correct": 16,
+        "total": 16,
+        "accuracy_pct": 100.0,
+        "label_agreement_pct": 100.0,
+        "max_abs_diff": 0.00499243,
+        "mean_abs_diff": 0.00120103,
+        "scores": [
+          0.982575,
+          0.011013,
+          0.986449,
+          0.00871,
+          0.991847,
+          0.006978,
+          0.993958,
+          0.006134,
+          0.993551,
+          0.005348,
+          0.989319,
+          0.00756,
+          0.993218,
+          0.005314,
+          0.992676,
+          0.004578
+        ],
+        "predicted_labels": [
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative",
+          "positive",
+          "negative"
+        ]
+      }
+    }
+  },
+  "latency_end_to_end": {
+    "scope": "end_to_end (tokenize + model forward + response dict via SentimentPredictor.predict_batch)",
+    "backends": {
+      "pytorch-fp32": {
+        "1": {
+          "batch_size": 1,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 15.741,
+          "batch_p95_ms": 18.785,
+          "batch_p99_ms": 21.324,
+          "batch_mean_ms": 16.185,
+          "ms_per_text_p50": 15.741,
+          "ms_per_text_mean": 16.185,
+          "throughput_texts_per_sec": 61.79
+        },
+        "8": {
+          "batch_size": 8,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 47.658,
+          "batch_p95_ms": 51.869,
+          "batch_p99_ms": 60.047,
+          "batch_mean_ms": 48.406,
+          "ms_per_text_p50": 5.957,
+          "ms_per_text_mean": 6.051,
+          "throughput_texts_per_sec": 165.27
+        },
+        "16": {
+          "batch_size": 16,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 83.692,
+          "batch_p95_ms": 88.988,
+          "batch_p99_ms": 99.888,
+          "batch_mean_ms": 84.604,
+          "ms_per_text_p50": 5.231,
+          "ms_per_text_mean": 5.288,
+          "throughput_texts_per_sec": 189.12
+        },
+        "32": {
+          "batch_size": 32,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 164.725,
+          "batch_p95_ms": 177.99,
+          "batch_p99_ms": 186.58,
+          "batch_mean_ms": 166.515,
+          "ms_per_text_p50": 5.148,
+          "ms_per_text_mean": 5.204,
+          "throughput_texts_per_sec": 192.18
+        }
+      },
+      "onnx-fp32": {
+        "1": {
+          "batch_size": 1,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 8.125,
+          "batch_p95_ms": 8.558,
+          "batch_p99_ms": 9.479,
+          "batch_mean_ms": 8.142,
+          "ms_per_text_p50": 8.125,
+          "ms_per_text_mean": 8.142,
+          "throughput_texts_per_sec": 122.82
+        },
+        "8": {
+          "batch_size": 8,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 33.467,
+          "batch_p95_ms": 36.992,
+          "batch_p99_ms": 43.409,
+          "batch_mean_ms": 34.143,
+          "ms_per_text_p50": 4.183,
+          "ms_per_text_mean": 4.268,
+          "throughput_texts_per_sec": 234.31
+        },
+        "16": {
+          "batch_size": 16,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 64.08,
+          "batch_p95_ms": 65.829,
+          "batch_p99_ms": 71.135,
+          "batch_mean_ms": 64.493,
+          "ms_per_text_p50": 4.005,
+          "ms_per_text_mean": 4.031,
+          "throughput_texts_per_sec": 248.09
+        },
+        "32": {
+          "batch_size": 32,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 129.845,
+          "batch_p95_ms": 152.009,
+          "batch_p99_ms": 171.004,
+          "batch_mean_ms": 133.389,
+          "ms_per_text_p50": 4.058,
+          "ms_per_text_mean": 4.168,
+          "throughput_texts_per_sec": 239.9
+        }
+      },
+      "onnx-int8": {
+        "1": {
+          "batch_size": 1,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 5.166,
+          "batch_p95_ms": 6.531,
+          "batch_p99_ms": 6.939,
+          "batch_mean_ms": 5.309,
+          "ms_per_text_p50": 5.166,
+          "ms_per_text_mean": 5.309,
+          "throughput_texts_per_sec": 188.36
+        },
+        "8": {
+          "batch_size": 8,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 26.486,
+          "batch_p95_ms": 33.723,
+          "batch_p99_ms": 35.542,
+          "batch_mean_ms": 27.62,
+          "ms_per_text_p50": 3.311,
+          "ms_per_text_mean": 3.453,
+          "throughput_texts_per_sec": 289.64
+        },
+        "16": {
+          "batch_size": 16,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 53.641,
+          "batch_p95_ms": 77.356,
+          "batch_p99_ms": 105.149,
+          "batch_mean_ms": 58.252,
+          "ms_per_text_p50": 3.353,
+          "ms_per_text_mean": 3.641,
+          "throughput_texts_per_sec": 274.67
+        },
+        "32": {
+          "batch_size": 32,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 105.784,
+          "batch_p95_ms": 119.294,
+          "batch_p99_ms": 161.545,
+          "batch_mean_ms": 109.679,
+          "ms_per_text_p50": 3.306,
+          "ms_per_text_mean": 3.427,
+          "throughput_texts_per_sec": 291.76
+        }
+      }
+    },
+    "speedups": {
+      "onnx_int8_vs_pytorch_fp32": {
+        "1": {
+          "p50_speedup": 3.05,
+          "mean_speedup": 3.05,
+          "throughput_speedup": 3.05
+        },
+        "8": {
+          "p50_speedup": 1.8,
+          "mean_speedup": 1.75,
+          "throughput_speedup": 1.75
+        },
+        "16": {
+          "p50_speedup": 1.56,
+          "mean_speedup": 1.45,
+          "throughput_speedup": 1.45
+        },
+        "32": {
+          "p50_speedup": 1.56,
+          "mean_speedup": 1.52,
+          "throughput_speedup": 1.52
+        }
+      },
+      "onnx_int8_vs_onnx_fp32": {
+        "1": {
+          "p50_speedup": 1.57,
+          "mean_speedup": 1.53,
+          "throughput_speedup": 1.53
+        },
+        "8": {
+          "p50_speedup": 1.26,
+          "mean_speedup": 1.24,
+          "throughput_speedup": 1.24
+        },
+        "16": {
+          "p50_speedup": 1.19,
+          "mean_speedup": 1.11,
+          "throughput_speedup": 1.11
+        },
+        "32": {
+          "p50_speedup": 1.23,
+          "mean_speedup": 1.22,
+          "throughput_speedup": 1.22
+        }
+      },
+      "onnx_fp32_vs_pytorch_fp32": {
+        "1": {
+          "p50_speedup": 1.94,
+          "mean_speedup": 1.99,
+          "throughput_speedup": 1.99
+        },
+        "8": {
+          "p50_speedup": 1.42,
+          "mean_speedup": 1.42,
+          "throughput_speedup": 1.42
+        },
+        "16": {
+          "p50_speedup": 1.31,
+          "mean_speedup": 1.31,
+          "throughput_speedup": 1.31
+        },
+        "32": {
+          "p50_speedup": 1.27,
+          "mean_speedup": 1.25,
+          "throughput_speedup": 1.25
+        }
+      }
+    }
+  },
+  "latency_model_forward_only": {
+    "scope": "model_forward_only (pre-tokenized backend.predict_scores)",
+    "backends": {
+      "pytorch-fp32": {
+        "1": {
+          "batch_size": 1,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 15.464,
+          "batch_p95_ms": 16.954,
+          "batch_p99_ms": 20.579,
+          "batch_mean_ms": 15.736,
+          "ms_per_text_p50": 15.464,
+          "ms_per_text_mean": 15.736,
+          "throughput_texts_per_sec": 63.55
+        },
+        "8": {
+          "batch_size": 8,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 47.157,
+          "batch_p95_ms": 49.242,
+          "batch_p99_ms": 50.201,
+          "batch_mean_ms": 47.431,
+          "ms_per_text_p50": 5.895,
+          "ms_per_text_mean": 5.929,
+          "throughput_texts_per_sec": 168.67
+        },
+        "16": {
+          "batch_size": 16,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 83.826,
+          "batch_p95_ms": 104.185,
+          "batch_p99_ms": 115.17,
+          "batch_mean_ms": 87.407,
+          "ms_per_text_p50": 5.239,
+          "ms_per_text_mean": 5.463,
+          "throughput_texts_per_sec": 183.05
+        },
+        "32": {
+          "batch_size": 32,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 166.753,
+          "batch_p95_ms": 194.828,
+          "batch_p99_ms": 212.647,
+          "batch_mean_ms": 171.555,
+          "ms_per_text_p50": 5.211,
+          "ms_per_text_mean": 5.361,
+          "throughput_texts_per_sec": 186.53
+        }
+      },
+      "onnx-fp32": {
+        "1": {
+          "batch_size": 1,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 8.1,
+          "batch_p95_ms": 8.416,
+          "batch_p99_ms": 8.499,
+          "batch_mean_ms": 8.059,
+          "ms_per_text_p50": 8.1,
+          "ms_per_text_mean": 8.059,
+          "throughput_texts_per_sec": 124.08
+        },
+        "8": {
+          "batch_size": 8,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 33.22,
+          "batch_p95_ms": 35.541,
+          "batch_p99_ms": 45.953,
+          "batch_mean_ms": 33.763,
+          "ms_per_text_p50": 4.153,
+          "ms_per_text_mean": 4.22,
+          "throughput_texts_per_sec": 236.95
+        },
+        "16": {
+          "batch_size": 16,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 64.164,
+          "batch_p95_ms": 66.093,
+          "batch_p99_ms": 72.672,
+          "batch_mean_ms": 64.679,
+          "ms_per_text_p50": 4.01,
+          "ms_per_text_mean": 4.042,
+          "throughput_texts_per_sec": 247.37
+        },
+        "32": {
+          "batch_size": 32,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 142.102,
+          "batch_p95_ms": 221.122,
+          "batch_p99_ms": 251.586,
+          "batch_mean_ms": 151.662,
+          "ms_per_text_p50": 4.441,
+          "ms_per_text_mean": 4.739,
+          "throughput_texts_per_sec": 211.0
+        }
+      },
+      "onnx-int8": {
+        "1": {
+          "batch_size": 1,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 4.697,
+          "batch_p95_ms": 5.41,
+          "batch_p99_ms": 5.73,
+          "batch_mean_ms": 4.75,
+          "ms_per_text_p50": 4.697,
+          "ms_per_text_mean": 4.75,
+          "throughput_texts_per_sec": 210.51
+        },
+        "8": {
+          "batch_size": 8,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 25.716,
+          "batch_p95_ms": 28.954,
+          "batch_p99_ms": 32.699,
+          "batch_mean_ms": 26.165,
+          "ms_per_text_p50": 3.215,
+          "ms_per_text_mean": 3.271,
+          "throughput_texts_per_sec": 305.75
+        },
+        "16": {
+          "batch_size": 16,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 53.17,
+          "batch_p95_ms": 76.085,
+          "batch_p99_ms": 104.042,
+          "batch_mean_ms": 58.359,
+          "ms_per_text_p50": 3.323,
+          "ms_per_text_mean": 3.647,
+          "throughput_texts_per_sec": 274.17
+        },
+        "32": {
+          "batch_size": 32,
+          "warmup_runs": 20,
+          "measured_runs": 80,
+          "batch_p50_ms": 105.341,
+          "batch_p95_ms": 133.976,
+          "batch_p99_ms": 186.682,
+          "batch_mean_ms": 110.803,
+          "ms_per_text_p50": 3.292,
+          "ms_per_text_mean": 3.463,
+          "throughput_texts_per_sec": 288.8
+        }
+      }
+    },
+    "speedups": {
+      "onnx_int8_vs_pytorch_fp32": {
+        "1": {
+          "p50_speedup": 3.29,
+          "mean_speedup": 3.31,
+          "throughput_speedup": 3.31
+        },
+        "8": {
+          "p50_speedup": 1.83,
+          "mean_speedup": 1.81,
+          "throughput_speedup": 1.81
+        },
+        "16": {
+          "p50_speedup": 1.58,
+          "mean_speedup": 1.5,
+          "throughput_speedup": 1.5
+        },
+        "32": {
+          "p50_speedup": 1.58,
+          "mean_speedup": 1.55,
+          "throughput_speedup": 1.55
+        }
+      },
+      "onnx_int8_vs_onnx_fp32": {
+        "1": {
+          "p50_speedup": 1.72,
+          "mean_speedup": 1.7,
+          "throughput_speedup": 1.7
+        },
+        "8": {
+          "p50_speedup": 1.29,
+          "mean_speedup": 1.29,
+          "throughput_speedup": 1.29
+        },
+        "16": {
+          "p50_speedup": 1.21,
+          "mean_speedup": 1.11,
+          "throughput_speedup": 1.11
+        },
+        "32": {
+          "p50_speedup": 1.35,
+          "mean_speedup": 1.37,
+          "throughput_speedup": 1.37
+        }
+      },
+      "onnx_fp32_vs_pytorch_fp32": {
+        "1": {
+          "p50_speedup": 1.91,
+          "mean_speedup": 1.95,
+          "throughput_speedup": 1.95
+        },
+        "8": {
+          "p50_speedup": 1.42,
+          "mean_speedup": 1.4,
+          "throughput_speedup": 1.4
+        },
+        "16": {
+          "p50_speedup": 1.31,
+          "mean_speedup": 1.35,
+          "throughput_speedup": 1.35
+        },
+        "32": {
+          "p50_speedup": 1.17,
+          "mean_speedup": 1.13,
+          "throughput_speedup": 1.13
+        }
+      }
+    }
+  },
+  "latency_tokenization_only": {
+    "1": {
+      "batch_size": 1,
+      "warmup_runs": 20,
+      "measured_runs": 80,
+      "batch_p50_ms": 0.009,
+      "batch_p95_ms": 0.01,
+      "batch_p99_ms": 0.011,
+      "batch_mean_ms": 0.009,
+      "ms_per_text_p50": 0.009,
+      "ms_per_text_mean": 0.009,
+      "throughput_texts_per_sec": 109320.5
+    },
+    "8": {
+      "batch_size": 8,
+      "warmup_runs": 20,
+      "measured_runs": 80,
+      "batch_p50_ms": 0.053,
+      "batch_p95_ms": 0.061,
+      "batch_p99_ms": 0.074,
+      "batch_mean_ms": 0.052,
+      "ms_per_text_p50": 0.007,
+      "ms_per_text_mean": 0.007,
+      "throughput_texts_per_sec": 152759.65
+    },
+    "16": {
+      "batch_size": 16,
+      "warmup_runs": 20,
+      "measured_runs": 80,
+      "batch_p50_ms": 0.096,
+      "batch_p95_ms": 0.1,
+      "batch_p99_ms": 0.101,
+      "batch_mean_ms": 0.097,
+      "ms_per_text_p50": 0.006,
+      "ms_per_text_mean": 0.006,
+      "throughput_texts_per_sec": 165360.48
+    },
+    "32": {
+      "batch_size": 32,
+      "warmup_runs": 20,
+      "measured_runs": 80,
+      "batch_p50_ms": 0.191,
+      "batch_p95_ms": 0.211,
+      "batch_p99_ms": 0.228,
+      "batch_mean_ms": 0.193,
+      "ms_per_text_p50": 0.006,
+      "ms_per_text_mean": 0.006,
+      "throughput_texts_per_sec": 165642.65
+    }
+  },
+  "published_llm_api_pricing_reference": {
+    "section_type": "analytical_cost_projection_not_measured_benchmark",
+    "pricing_as_of": "2026-12",
+    "disclaimer": "Cost estimates below are deterministic arithmetic projections from published vendor list prices (NOT live LLM API latency benchmarks). Live cloud LLM API requests also incur network RTT and time-to-first-token (TTFT) overhead.",
+    "formula": "(N * input_tokens_per_classification / 1_000_000 * input_usd_per_1m_tokens) + (N * output_tokens_per_classification / 1_000_000 * output_usd_per_1m_tokens)",
+    "assumptions": {
+      "input_tokens_per_classification": 80,
+      "input_tokens_rationale": "system instruction + ~25-token Korean sentence",
+      "output_tokens_per_classification": 15,
+      "output_tokens_rationale": "compact JSON sentiment label + score",
+      "volume_examples": [
+        100000,
+        1000000
+      ]
+    },
+    "local_self_hosted_baseline": {
+      "model": "KoBERT ONNX INT8 (local CPU)",
+      "api_token_fee_usd_per_100k": 0.0,
+      "api_token_fee_usd_per_1m": 0.0,
+      "note": "$0.00 API token fee; host compute and electricity run on the user's existing hardware."
+    },
+    "providers": [
+      {
+        "model": "Gemini 2.5 Flash-Lite",
+        "vendor": "Google",
+        "input_usd_per_1m_tokens": 0.1,
+        "output_usd_per_1m_tokens": 0.4,
+        "cost_usd_per_100k": 1.4,
+        "cost_usd_per_1m": 14.0,
+        "cost_usd_by_volume": {
+          "100000": 1.4,
+          "1000000": 14.0
+        },
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+      },
+      {
+        "model": "GPT-4o mini",
+        "vendor": "OpenAI",
+        "input_usd_per_1m_tokens": 0.15,
+        "output_usd_per_1m_tokens": 0.6,
+        "cost_usd_per_100k": 2.1,
+        "cost_usd_per_1m": 21.0,
+        "cost_usd_by_volume": {
+          "100000": 2.1,
+          "1000000": 21.0
+        },
+        "source_url": "https://developers.openai.com/api/docs/pricing"
+      },
+      {
+        "model": "GPT-4.1 mini",
+        "vendor": "OpenAI",
+        "input_usd_per_1m_tokens": 0.4,
+        "output_usd_per_1m_tokens": 1.6,
+        "cost_usd_per_100k": 5.6,
+        "cost_usd_per_1m": 56.0,
+        "cost_usd_by_volume": {
+          "100000": 5.6,
+          "1000000": 56.0
+        },
+        "source_url": "https://developers.openai.com/api/docs/pricing"
+      },
+      {
+        "model": "Gemini 2.5 Flash",
+        "vendor": "Google",
+        "input_usd_per_1m_tokens": 0.3,
+        "output_usd_per_1m_tokens": 2.5,
+        "cost_usd_per_100k": 6.15,
+        "cost_usd_per_1m": 61.5,
+        "cost_usd_by_volume": {
+          "100000": 6.15,
+          "1000000": 61.5
+        },
+        "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+      },
+      {
+        "model": "Claude Haiku 4.5",
+        "vendor": "Anthropic",
+        "input_usd_per_1m_tokens": 1.0,
+        "output_usd_per_1m_tokens": 5.0,
+        "cost_usd_per_100k": 15.5,
+        "cost_usd_per_1m": 155.0,
+        "cost_usd_by_volume": {
+          "100000": 15.5,
+          "1000000": 155.0
+        },
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      }
+    ]
+  }
+}

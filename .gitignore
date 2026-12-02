@@ -1,7 +1,11 @@
 __pycache__/
 *.pyc
+*.pyo
 *.h5
 *.pth
+*.pt
+*.onnx
+*.onnx.data
 .env
 .venv/
 venv/
@@ -9,9 +13,11 @@ venv/
 .DS_Store
 temp_data/
 data/
+models/
 .idea/
 .vscode/
 .claude/
-.github/
 .history/
-C*
+.pytest_cache/
+.ruff_cache/
+CLAUDE.md

@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: Lint & Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install runtime and dev dependencies
+        run: uv sync --python ${{ matrix.python-version }} --extra dev
+
+      - name: Run Ruff lint
+        run: uv run --no-sync ruff check .
+
+      - name: Run Ruff format check
+        run: uv run --no-sync ruff format --check .
+
+      - name: Run offline unit and integration tests
+        run: uv run --no-sync pytest -v -m "not slow"
+
+      - name: Verify mcp_server.py runs with stdlib only
+        run: |
+          PYTHON_BIN="$(uv python find "${{ matrix.python-version }}")"
+          "$PYTHON_BIN" -S mcp_server.py --help
