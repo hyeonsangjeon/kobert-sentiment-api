@@ -64,7 +64,7 @@ Once published by `.github/workflows/ghcr.yml`, run without cloning or building:
 
 ```bash
 docker run -d -p 5000:5000 \
-  ghcr.io/hyeonsangjeon/fsi-gameday-general-immersion-day:latest
+  ghcr.io/hyeonsangjeon/kobert-sentiment-api:latest
 ```
 
 *(Note: `.github/workflows/ghcr.yml` publishes to `ghcr.io/${{ github.repository }}`, so if the repository is renamed to `kobert-sentiment-api`, the image path automatically becomes `ghcr.io/hyeonsangjeon/kobert-sentiment-api:latest`.)*

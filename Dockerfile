@@ -12,7 +12,7 @@ RUN if [ "$PREBAKE_MODEL" = "1" ]; then \
       pip install --no-cache-dir \
         --extra-index-url https://download.pytorch.org/whl/cpu \
         "torch>=2.3.0" \
-        "transformers>=4.40.0,<5.0" \
+        "transformers>=5.10.0,<6.0" \
         "h5py>=3.10.0" \
         "onnx>=1.16.0" \
         "onnxscript>=0.1.0" \

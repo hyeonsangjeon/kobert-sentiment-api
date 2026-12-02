@@ -7,7 +7,7 @@ services:
         PREBAKE_MODEL: "${PREBAKE_MODEL:-1}"
     # To run the prebuilt multi-arch GHCR image instead of building locally,
     # comment out `build:` above and uncomment the line below:
-    # image: ghcr.io/hyeonsangjeon/fsi-gameday-general-immersion-day:latest
+    # image: ghcr.io/hyeonsangjeon/kobert-sentiment-api:latest
     ports:
       - "${PORT:-5000}:5000"
     environment:
